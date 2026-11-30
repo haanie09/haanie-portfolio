@@ -376,33 +376,8 @@ function Beyond() {
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <Slot w={b.scc.story} />
           </div>
         </article>
-        {b.scc.shot ? (
-          <div className="showcase org__showcase">
-            <figure className="showcase__desk showcase__desk--scc">
-              <Photo
-                src={b.scc.shot.src}
-                alt={b.scc.shot.alt}
-                label="Steel City Codes dashboard"
-                className="shot"
-                width={b.scc.shot.w}
-                height={b.scc.shot.h}
-                sizes="(max-width: 760px) 170vw, 66vw"
-              />
-              <figcaption>{b.scc.shot.caption}</figcaption>
-            </figure>
-            {site.links.sccDemo ? (
-              <div className="org__demo">
-                <Out href={site.links.sccDemo} className="sign t-guide go">
-                  Try the Steel&nbsp;City&nbsp;Codes demo
-                </Out>
-                <p className="org__demo-note">{b.scc.demoNote}</p>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
         <article id="fbla" className="org org--flip">
           <Photo
             src={site.photos.fblaState}
@@ -531,7 +506,6 @@ function Contact() {
   const rows: { label: string; href: string | null; note: string }[] = [
     { label: "One-minute intro", href: intro, note: "YouTube" },
     { label: "Safar demo", href: l.demo, note: l.demo ? host(l.demo) : "" },
-    { label: "Steel City Codes demo", href: l.sccDemo, note: l.sccDemo ? host(l.sccDemo) : "" },
     { label: "GitHub", href: l.github, note: l.github ? host(l.github) : "" },
     { label: "Résumé", href: l.resume, note: "PDF" },
     { label: "LinkedIn", href: l.linkedin, note: l.linkedin ? host(l.linkedin) : "" },

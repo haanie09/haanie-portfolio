@@ -46,7 +46,6 @@ export const site = {
   links: {
     intro: null as string | null, // your one-minute YouTube intro, e.g. "https://youtube.com/watch?v=…"
     demo: "https://safar.haanie.com" as string | null, // live Safar demo with made-up data
-    sccDemo: "https://scc.haanie.com" as string | null, // live Steel City Codes registration demo (fictional camp, resets nightly)
     github: "https://github.com/haanie09" as string | null, // Safar-Technologies org has no public repos yet
     linkedin: null as string | null,
     x: null as string | null,
@@ -217,19 +216,6 @@ export const site = {
         // From your supplement essays, edited.
         "All six kids in one family have come through my microcontrollers class. One built a video game controller; another, a rubber band gun that fires when its ultrasonic sensor spots someone walking past.",
       ],
-      story: slot(
-        "SCC",
-        "Volunteer to director: what you took on yourself.",
-        draft("Before every camp, our team spent weekends matching volunteers and students to classes by hand. I wanted those weekends back for teaching, so I built a registration system that does the matching: volunteers pick their own classes, parents sign their kids up, and admins see the whole camp in one place. Denver pilots it in February, when registration opens. If it holds up, I’ll hand it to the national team so other regions can use it too."),
-      ),
-      demoNote: "Pick a seat with one click: camp admin, parent, volunteer or applicant. The camp is made up and resets every night.",
-      shot: {
-        src: "/photos/scc-admin.png",
-        w: 2880,
-        h: 1800,
-        alt: "The Steel City Codes camp admin’s Today page: 57 seats left in 9 sections, a to-do list starting with a section that has no lead, and a seat map for both camp weeks",
-        caption: "The camp admin’s dashboard, from the live demo.",
-      },
     },
     fbla: {
       name: "FBLA",
