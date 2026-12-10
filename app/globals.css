@@ -1522,3 +1522,472 @@ dd {
 @keyframes lane { from { background-position: 240px 50%, right 50%, 0 0; } }
 .motion .road .stop__card { opacity: 0; translate: 0 8px; transition: opacity 0.4s, translate 0.4s; transition-delay: calc(var(--i) * 0.1s); }
 .motion .road.is-in .stop__card { opacity: 1; translate: 0 0; }
+
+/* "Check out my art" on the main page: a brown sign, the highway's color for cultural sites */
+.off__art {
+  align-self: flex-start;
+}
+.off__art:hover {
+  --bg: #553320;
+}
+
+/* ─── art.haanie.com: the shelf ─────────────────────────────
+   A dark fired-stoneware ground. The pieces are cut out of their photos
+   and stand on it directly, so the only color on the site is their glaze.
+   Depth comes from overlap alone: no shadows, no cards. */
+body:has(.clay) {
+  background: #2a2826;
+  scrollbar-color: #5c5650 #2a2826;
+}
+.clay {
+  --ground: #2a2826;
+  --slip: #ece7df; /* text: pale clay */
+  --slip-2: #aaa298; /* secondary text, 6.4:1 on the ground */
+  --rule: rgb(236 231 223 / 0.14);
+  --nav-h: 76px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--slip);
+  caret-color: var(--slip);
+  /* A faint speckle, like iron spots in fired stoneware */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23ece7df' fill-opacity='.05'%3E%3Ccircle cx='12' cy='20' r='.9'/%3E%3Ccircle cx='71' cy='9' r='.6'/%3E%3Ccircle cx='140' cy='31' r='1.1'/%3E%3Ccircle cx='38' cy='77' r='.7'/%3E%3Ccircle cx='104' cy='64' r='.8'/%3E%3Ccircle cx='166' cy='98' r='.6'/%3E%3Ccircle cx='22' cy='132' r='1'/%3E%3Ccircle cx='88' cy='121' r='.6'/%3E%3Ccircle cx='129' cy='158' r='.9'/%3E%3Ccircle cx='60' cy='170' r='.7'/%3E%3C/g%3E%3Cg fill='%23000' fill-opacity='.18'%3E%3Ccircle cx='52' cy='44' r='.8'/%3E%3Ccircle cx='118' cy='101' r='.7'/%3E%3Ccircle cx='160' cy='147' r='.9'/%3E%3Ccircle cx='9' cy='95' r='.6'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--ground);
+}
+.clay ::selection {
+  background: #c9b08c;
+  color: #2a2826;
+}
+.clay :focus-visible {
+  outline: 2px solid var(--slip);
+  outline-offset: 4px;
+  box-shadow: none;
+  border-radius: 4px;
+}
+.clay a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.clay-wrap {
+  width: 100%;
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.clay-main {
+  flex: 1;
+}
+
+/* Nav: name left, the class site's four tabs right, always visible */
+.clay-nav__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.clay-nav__name {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.clay-nav__tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+}
+.clay-nav__tabs a {
+  display: inline-block;
+  padding: 10px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--slip-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.clay-nav__tabs a:hover {
+  color: var(--slip);
+}
+.clay-nav__tabs a[aria-current] {
+  color: var(--slip);
+  border-color: var(--slip);
+}
+
+/* The shelf: every piece standing on one plank at one height, picked up to look closer.
+   It grows on its own as pieces are added, and scrolls sideways once it runs out of room. */
+.shelf {
+  --shelf-h: 96px;
+  --plank: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(20px, 2.6vw, 36px);
+  width: max-content;
+  max-width: 100%;
+  padding: 10px clamp(16px, 2vw, 28px) var(--plank);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* The plank: a lit top edge, then its front face. Local so it scrolls with the pieces. */
+  background:
+    linear-gradient(#6b5f55, #6b5f55) left bottom calc(var(--plank) - 2px) / 100% 2px no-repeat local,
+    linear-gradient(#3d3530, #3d3530) left bottom / 100% calc(var(--plank) - 2px) no-repeat local;
+}
+.shelf > li {
+  flex: none;
+}
+.shelf__piece {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.shelf__piece img {
+  display: block;
+  height: var(--shelf-h);
+  width: auto;
+  opacity: 0.62;
+  filter: saturate(0.7);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+.shelf__piece:hover img,
+.shelf__piece[aria-pressed="true"] img,
+a.shelf__piece img {
+  opacity: 1;
+  filter: none;
+}
+a.shelf__piece:not(:hover) img {
+  opacity: 0.82;
+}
+/* The picked piece gets a mark on the plank's front, like a shelf label */
+.shelf__piece::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--plank) + 3px);
+  width: 22px;
+  height: 2px;
+  translate: -50% 0;
+  background: transparent;
+  transition: background-color 0.25s ease;
+}
+.shelf__piece[aria-pressed="true"]::after {
+  background: var(--slip);
+}
+.shelf__piece:focus-visible {
+  outline-style: dashed;
+}
+
+/* ── Home: one piece, huge, over the shelf ──
+   The title has its own column beside the piece, so text never crosses a piece. */
+.board {
+  --stage-h: calc(100svh - var(--nav-h) - 168px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: calc(1320px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.board__stage {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: var(--stage-h);
+  min-height: 380px;
+  padding-top: 12px;
+}
+.board__frame {
+  grid-area: 1 / 1;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: var(--ar);
+  opacity: 0;
+  filter: blur(10px);
+  scale: 0.985;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), scale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.board__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.board__frame.is-on {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+}
+.board__label {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 12px;
+}
+.board__title {
+  font-size: clamp(40px, 4.6vw, 72px);
+  overflow-wrap: break-word;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.board__meta {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--slip-2);
+  white-space: nowrap;
+}
+.board__shelf {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 0 32px;
+}
+
+/* ── Inner pages ── */
+.clay-page {
+  padding-top: clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+.clay-h1 {
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.clay-text {
+  max-width: 64ch;
+  font-size: 19px;
+  line-height: 1.66;
+  text-wrap: pretty;
+}
+
+/* Ceramics: three columns like the class site, filled top to bottom, a caption under each piece */
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.piece {
+  padding-bottom: clamp(32px, 3.5vw, 52px);
+  scroll-margin-top: 32px;
+}
+.piece__box {
+  aspect-ratio: var(--ar);
+}
+.piece__box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.piece__caption {
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.piece__title {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.piece__meta {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--slip-2);
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 40px;
+  align-items: start;
+}
+.about__h {
+  grid-column: 1 / -1;
+}
+.about__bio {
+  grid-column: 1 / span 7;
+  font-size: clamp(19px, 1.5vw, 21px);
+}
+.about__photo {
+  grid-column: 9 / span 4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.about__photo img {
+  width: 100%;
+  height: auto;
+}
+
+/* Blog */
+.post {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 28px;
+  margin-top: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+.post__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.post__frame {
+  grid-column: 1 / span 5;
+  grid-row: 1 / span 2;
+  aspect-ratio: var(--ar);
+  position: sticky;
+  top: 24px;
+}
+.post__head,
+.post__body {
+  grid-column: 7 / span 6;
+}
+.post__date {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--slip-2);
+}
+.post__title {
+  margin-top: 10px;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.post__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Footer: one quiet line */
+.clay-foot__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px var(--gutter) 30px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  color: var(--slip-2);
+}
+.clay-foot a {
+  text-decoration: none;
+}
+.clay-foot a:hover {
+  color: var(--slip);
+  text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+  .about__bio {
+    grid-column: 1 / span 7;
+  }
+  .about__photo {
+    grid-column: 8 / span 5;
+  }
+}
+
+@media (max-width: 760px) {
+  .clay {
+    --nav-h: 104px;
+  }
+  /* Name on one line, the four tabs spread across the next: never behind a menu */
+  .clay-nav__inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 6px;
+  }
+  .clay-nav__name {
+    font-size: 17px;
+  }
+  .clay-nav__tabs {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .clay-nav__tabs a {
+    font-size: 16px;
+  }
+
+  .board {
+    --stage-h: 52svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .board__stage {
+    min-height: 0;
+  }
+  .board__label {
+    margin-top: 12px;
+  }
+  .board__title {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+  .board__meta {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .board__shelf {
+    padding: 20px 0 28px;
+  }
+  .board__shelf .shelf {
+    --shelf-h: 58px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: 12px;
+  }
+
+  .pieces {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .about__bio,
+  .about__photo {
+    grid-column: 1 / -1;
+  }
+  .about__photo {
+    max-width: 360px;
+  }
+
+  .post__frame,
+  .post__head,
+  .post__body {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .post__frame {
+    position: static;
+    width: min(100%, 420px);
+  }
+  .post__head {
+    grid-row: 1;
+  }
+
+  .clay-foot__inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

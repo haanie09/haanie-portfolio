@@ -49,6 +49,7 @@ export const site = {
     github: "https://github.com/haanie09" as string | null, // Safar-Technologies org has no public repos yet
     linkedin: null as string | null,
     x: null as string | null,
+    art: "https://art.haanie.com" as string | null, // ceramics portfolio (app/art), ported from the class Google Site
     resume: "/resume.pdf" as string | null, // Oct 17 tech version (source/resume-tech.html), re-export and re-copy after edits
   },
 

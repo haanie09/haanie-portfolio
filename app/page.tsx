@@ -495,6 +495,11 @@ function OffHours() {
               ))}
             </ul>
           ) : null}
+          {site.links.art ? (
+            <a href={site.links.art} className="sign t-rec go off__art">
+              Check out my art
+            </a>
+          ) : null}
         </div>
       </div>
     </section>
@@ -511,6 +516,7 @@ function Contact() {
     { label: "LinkedIn", href: l.linkedin, note: l.linkedin ? host(l.linkedin) : "" },
     { label: "X", href: l.x, note: l.x ? host(l.x) : "" },
   ];
+  const art = l.art;
   return (
     <footer id="contact" className="contact">
       <div className="wrap">
@@ -520,6 +526,14 @@ function Contact() {
             {site.email}
           </a>
           <ul className="dest dest--links">
+            {art ? (
+              <li>
+                <a href={art}>
+                  <span className="dest__name">My art</span>
+                  <span className="dest__what">{host(art)}</span>
+                </a>
+              </li>
+            ) : null}
             {rows
               .filter((r) => r.href)
               .map((r) => (

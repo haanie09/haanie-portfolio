@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Haanie Mohammed Art (art.haanie.com)",
+  "scope": "Art site only (art.haanie.com: app/art, components/ArtNav.tsx, components/ShelfBoard.tsx, content/art.ts, and the '.clay' section at the end of app/globals.css). The root haanie.com highway-sign system lives in the earlier sections of app/globals.css and is not documented here.",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Fired Stoneware", "canonical": "#2a2826", "tonalRamp": ["#141312", "#2a2826", "#3d3a37", "#55514c", "#74706a", "#99948d", "#c3beb6", "#ece7df"] },
+      "slip": { "role": "neutral", "displayName": "Pale Slip", "canonical": "#ece7df", "tonalRamp": ["#2a2826", "#4a4641", "#6e6962", "#938d85", "#b6b0a7", "#d3cdc4", "#ece7df", "#f7f4ef"] },
+      "slip-2": { "role": "neutral", "displayName": "Dusty Slip", "canonical": "#aaa298", "tonalRamp": ["#26231f", "#3f3a35", "#5c5650", "#7c756d", "#aaa298", "#c4bdb3", "#ddd7ce", "#f1ede7"] },
+      "rule": { "role": "neutral", "displayName": "Slip Hairline", "canonical": "rgb(236 231 223 / 0.14)", "tonalRamp": ["rgb(236 231 223 / 0.04)", "rgb(236 231 223 / 0.08)", "rgb(236 231 223 / 0.14)", "rgb(236 231 223 / 0.22)", "rgb(236 231 223 / 0.32)", "rgb(236 231 223 / 0.45)", "rgb(236 231 223 / 0.62)", "rgb(236 231 223 / 0.8)"] },
+      "plank-edge": { "role": "neutral", "displayName": "Plank Edge", "canonical": "#6b5f55", "tonalRamp": ["#1f1b18", "#3d3530", "#54493f", "#6b5f55", "#857a70", "#a39a91", "#c4bdb5", "#e6e1db"] },
+      "plank-face": { "role": "neutral", "displayName": "Plank Face", "canonical": "#3d3530", "tonalRamp": ["#171311", "#2a2421", "#3d3530", "#54493f", "#6b5f55", "#8c8177", "#b2a99f", "#dcd6cf"] },
+      "selection": { "role": "neutral", "displayName": "Raw Clay", "canonical": "#c9b08c", "tonalRamp": ["#2b2418", "#4a3d29", "#6c5a3e", "#8f7a57", "#ad9572", "#c9b08c", "#dfccb0", "#f2e8d9"] },
+      "scrollbar-thumb": { "role": "neutral", "displayName": "Kiln Ash", "canonical": "#5c5650", "tonalRamp": ["#1a1816", "#2f2c29", "#45413c", "#5c5650", "#78726b", "#97918a", "#bcb7b0", "#e3dfd9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Inner-page headings: Biography, Ceramics, Blog." },
+      "display-board": { "displayName": "Display Board", "purpose": "The picked piece's title on Home, in its own column beside the piece (40-56px under 760px)." },
+      "headline": { "displayName": "Headline", "purpose": "Blog post titles." },
+      "title": { "displayName": "Title", "purpose": "Piece titles in Ceramics captions." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "'Haanie Mohammed Art' in the bar (17px under 760px)." },
+      "body": { "displayName": "Body", "purpose": "Biography and blog paragraphs, max 64ch." },
+      "label": { "displayName": "Label", "purpose": "Nav tabs (16px under 760px)." },
+      "meta": { "displayName": "Meta", "purpose": "'Medium, Year' lines and post dates, in Dusty Slip." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "cross-fade", "value": "opacity 0.45s, filter blur(10px)->none 0.45s, scale 0.985->1 0.6s, cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one motion: bringing a picked piece forward on Home." },
+      { "name": "shelf-dim-lift", "value": "opacity 0.62->1, saturate 0.7->1, 0.25s ease", "purpose": "Hover or pick on a shelf piece lifts its dimming; nothing moves." },
+      { "name": "link-brighten", "value": "color 0.2s ease", "purpose": "Nav tab hover brightens Dusty Slip to Pale Slip." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "phone", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Wordmark left, the class site's four tabs right, always visible; never a menu.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav__name\" href=\"#\">Haanie Mohammed Art</a><nav><ul class=\"ds-nav__tabs\"><li><a href=\"#\" aria-current=\"page\">Home</a></li><li><a href=\"#\">About</a></li><li><a href=\"#\">Ceramics</a></li><li><a href=\"#\">Blog</a></li></ul></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; padding: 0 24px; background: #2a2826; color: #ece7df; font-family: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-nav__name { font-size: 19px; font-weight: 750; letter-spacing: -0.01em; color: inherit; text-decoration: none; white-space: nowrap; } .ds-nav__tabs { display: flex; gap: clamp(20px, 3vw, 40px); list-style: none; margin: 0; padding: 0; } .ds-nav__tabs a { display: inline-block; padding: 10px 0 6px; font-size: 17px; font-weight: 600; color: #aaa298; text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; } .ds-nav__tabs a:hover { color: #ece7df; } .ds-nav__tabs a[aria-current] { color: #ece7df; border-color: #ece7df; } .ds-nav a:focus-visible { outline: 2px solid #ece7df; outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Shelf",
+      "kind": "custom",
+      "refersTo": "shelf",
+      "description": "Signature: every piece's cut-out at one height on one plank; idle pieces dimmed, the picked one marked on the plank's face. Home only.",
+      "html": "<ul class=\"ds-shelf\"><li><button class=\"ds-shelf__piece\" aria-pressed=\"false\"><span style=\"height:96px;width:44px;background:#3b4f7a\"></span></button></li><li><button class=\"ds-shelf__piece\" aria-pressed=\"true\"><span style=\"height:96px;width:92px;background:#8a2b22\"></span></button></li><li><button class=\"ds-shelf__piece\" aria-pressed=\"false\"><span style=\"height:96px;width:80px;background:#b58a4a\"></span></button></li></ul>",
+      "css": ".ds-shelf { display: flex; align-items: flex-end; gap: clamp(20px, 2.6vw, 36px); width: max-content; list-style: none; margin: 0; padding: 10px clamp(16px, 2vw, 28px) 12px; background: linear-gradient(#6b5f55, #6b5f55) left bottom 10px / 100% 2px no-repeat, linear-gradient(#3d3530, #3d3530) left bottom / 100% 10px no-repeat, #2a2826; } .ds-shelf__piece { position: relative; display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; } .ds-shelf__piece span { display: block; opacity: 0.62; filter: saturate(0.7); transition: opacity 0.25s ease, filter 0.25s ease; } .ds-shelf__piece:hover span, .ds-shelf__piece[aria-pressed='true'] span { opacity: 1; filter: none; } .ds-shelf__piece::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 22px; height: 2px; translate: -50% 0; background: transparent; transition: background-color 0.25s ease; } .ds-shelf__piece[aria-pressed='true']::after { background: #ece7df; } .ds-shelf__piece:focus-visible { outline: 2px dashed #ece7df; outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Board Label",
+      "kind": "custom",
+      "refersTo": "board-title",
+      "description": "The picked piece's title and 'Medium, Year' in their own column, bottom-aligned beside the piece; never over it.",
+      "html": "<div class=\"ds-board-label\"><h2 class=\"ds-board-label__title\">Steeze Donkey</h2><p class=\"ds-board-label__meta\">Ceramics, 2026</p></div>",
+      "css": ".ds-board-label { padding: 24px; background: #2a2826; color: #ece7df; font-family: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-board-label__title { margin: 0; font-size: clamp(40px, 4.6vw, 72px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; } .ds-board-label__meta { margin: 14px 0 0; font-size: 17px; font-weight: 500; color: #aaa298; white-space: nowrap; }"
+    },
+    {
+      "name": "Piece Caption",
+      "kind": "card",
+      "refersTo": "piece-caption-title",
+      "description": "Ceramics grid item: cut-out contained in a box at its photo's aspect ratio, caption 'Title, Medium, Year' under it. No frame, no card surface.",
+      "html": "<figure class=\"ds-piece\"><div class=\"ds-piece__box\"></div><figcaption class=\"ds-piece__caption\"><span class=\"ds-piece__title\">Red Sun,</span> <span class=\"ds-piece__meta\">Ceramics, 2026</span></figcaption></figure>",
+      "css": ".ds-piece { margin: 0; padding: 24px; width: 280px; background: #2a2826; color: #ece7df; font-family: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-piece__box { aspect-ratio: 1514 / 1600; background: radial-gradient(closest-side, #8a2b22 70%, transparent 72%); } .ds-piece__caption { margin-top: 14px; text-wrap: balance; } .ds-piece__title { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; } .ds-piece__meta { font-size: 16px; font-weight: 500; color: #aaa298; }"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "One quiet line over a hairline: email and the single link home to haanie.com.",
+      "html": "<footer class=\"ds-foot\"><a href=\"#\">me@haanie.com</a><a href=\"#\">haanie.com</a></footer>",
+      "css": ".ds-foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px 24px 30px; border-top: 1px solid rgb(236 231 223 / 0.14); background: #2a2826; color: #aaa298; font-family: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; } .ds-foot a { color: inherit; text-decoration: none; text-underline-offset: 0.22em; text-decoration-thickness: 1px; } .ds-foot a:hover { color: #ece7df; text-decoration: underline; } .ds-foot a:focus-visible { outline: 2px solid #ece7df; outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Reading Text",
+      "kind": "custom",
+      "refersTo": "body",
+      "description": "Verbatim biography and blog paragraphs in Pale Slip on the ground.",
+      "html": "<p class=\"ds-text\">Haanie Mohammed is an artist at Grandview High School. He spends his time in Colorado's wilderness, where he engages in activities like snowboarding and stargazing.</p>",
+      "css": ".ds-text { margin: 0; padding: 24px; max-width: 64ch; background: #2a2826; color: #ece7df; font-family: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 19px; line-height: 1.66; text-wrap: pretty; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio Shelf",
+    "overview": "The art site is a dark studio shelf of fired stoneware. Every piece is lifted out of its photo as a transparent cut-out and stands directly on a near-black, faintly speckled stoneware ground, so the only color anywhere on the site is the glaze of the work itself. The home page brings one piece forward at full height, sets its title in its own column to the left, and lines every piece up on a single plank below; picking one off the plank brings it forward with a soft cross-fade.\n\nThe interface is pale clay-white type and nothing else: no panels, no cards, no shadows, no accent color. It is deliberately its own world, not a recolor of the root site's highway signs, and it keeps the class Google Site's structure (four tabs, verbatim text, three-column Ceramics page) because a teacher grades it from that structure.\n\nDensity is low and the work is large. Type is one family, Overpass, used heavy and tight for titles and plain for reading.",
+    "keyCharacteristics": [
+      "Dark fired-stoneware ground with a faint iron-spot speckle; pale clay text.",
+      "Pieces as transparent cut-outs standing on the ground, never inside a frame or panel.",
+      "One plank shelf as the home page's primary control and the site's signature.",
+      "Four tabs always visible at every width; never a menu.",
+      "One motion: the cross-fade between pieces."
+    ],
+    "rules": [
+      { "name": "The Glaze Only Rule", "body": "The pieces' own glaze is the only color on the site. No accent, no hand-sampled glaze swatches, no tinted UI. Every interface color is a warm clay neutral from the set above.", "section": "colors" },
+      { "name": "The Verbatim Rule", "body": "Ported text (biography, captions in the form \"Title, Medium, Year\", the blog post) stays exactly as on the class Google Site. Type styles may change; the words may not. Only alt text is new.", "section": "typography" },
+      { "name": "The Own Column Rule", "body": "Text never overlaps a piece. The home title has its own column beside the stage; captions sit under their piece. No text is set over an image.", "section": "layout" },
+      { "name": "The Grows By Itself Rule", "body": "A new piece needs only its photo (`public/clay/<slug>.jpg`), its cut-out (`public/clay/cut/<slug>.png`, made with `scripts/cutout.swift`) and its entry in `content/art.ts`. No per-piece color, position or layout value is ever hand-set; the shelf grows and scrolls sideways when it runs out of room.", "section": "layout" },
+      { "name": "The No Card Rule", "body": "No shadows, no cards, no panels, no white pages. A piece never sits on a backdrop rectangle; if a cut-out is missing, make the cut-out rather than framing the photo.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** let the glaze be the only color; keep every UI value inside the warm clay neutrals.",
+      "**Do** show every piece as its transparent cut-out on the ground, at its own aspect ratio.",
+      "**Do** keep text in its own column or under the piece, never over it.",
+      "**Do** keep Home, About, Ceramics and Blog visible as tabs at every width.",
+      "**Do** keep ported text verbatim and captions in the \"Title, Medium, Year\" form.",
+      "**Do** add a piece with only its photo, its cut-out and its content entry.",
+      "**Do** keep motion to the one cross-fade; hover lifts dimming or brightens a link, and never moves anything."
+    ],
+    "donts": [
+      "**Don't** add shadows, cards, panels, backdrop rectangles or white pages.",
+      "**Don't** add an accent color, glaze swatches sampled by hand, or numbering on pieces.",
+      "**Don't** fold the tabs into a hamburger or any menu.",
+      "**Don't** set any text over a piece or photo.",
+      "**Don't** add hover lifts, scales or slides, or a second animation.",
+      "**Don't** reuse the root site's highway-sign colors, signs or Safar material here."
+    ]
+  }
+}
